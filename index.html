@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Slizario Mobile</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="game-shell">
+    <canvas id="gameCanvas" aria-label="Игровое поле Slizario"></canvas>
+
+    <section class="hud" aria-live="polite">
+      <div class="chip">Очки: <span id="score">0</span></div>
+      <div class="chip">Длина: <span id="length">12</span></div>
+      <button id="boostBtn" class="boost-btn" type="button">Ускорение</button>
+    </section>
+
+    <section id="gameOver" class="overlay hidden" role="dialog" aria-modal="true">
+      <div class="panel">
+        <h1>Вы проиграли</h1>
+        <p>Ваш червяк столкнулся!</p>
+        <p>Финальный счёт: <strong id="finalScore">0</strong></p>
+        <button id="restartBtn" type="button">Играть снова</button>
+      </div>
+    </section>
+
+    <div class="controls">
+      <div id="joystickBase" class="joystick-base">
+        <div id="joystickKnob" class="joystick-knob"></div>
+      </div>
+      <p>Тяни джойстик, чтобы управлять червяком</p>
+    </div>
+  </main>
+
+  <script src="game.js"></script>
+</body>
+</html>
