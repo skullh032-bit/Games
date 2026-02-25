@@ -1,0 +1,145 @@
+:root {
+  color-scheme: dark;
+  --bg: #10112b;
+  --hud: rgba(11, 13, 33, 0.85);
+  --accent: #00f3ff;
+  --pink: #ff57de;
+  --green: #8bff60;
+  --text: #ffffff;
+}
+
+* {
+  box-sizing: border-box;
+  touch-action: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  margin: 0;
+  font-family: "Inter", "Segoe UI", system-ui, sans-serif;
+  background: radial-gradient(circle at 30% 20%, #1f236a 0%, var(--bg) 48%, #060611 100%);
+  color: var(--text);
+  min-height: 100svh;
+}
+
+.game-shell {
+  position: relative;
+  width: 100vw;
+  height: 100svh;
+  overflow: hidden;
+}
+
+#gameCanvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.hud {
+  position: fixed;
+  top: max(14px, env(safe-area-inset-top));
+  left: 12px;
+  right: 12px;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  z-index: 3;
+}
+
+.chip {
+  background: var(--hud);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 999px;
+  padding: 9px 14px;
+  font-weight: 700;
+  font-size: 0.95rem;
+  backdrop-filter: blur(8px);
+}
+
+.boost-btn {
+  margin-left: auto;
+  border: 0;
+  background: linear-gradient(135deg, var(--pink), #ff8f5a);
+  color: #fff;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  border-radius: 999px;
+  padding: 11px 18px;
+  min-width: 120px;
+}
+
+.boost-btn:active,
+.boost-btn.active {
+  transform: scale(0.97);
+  filter: saturate(1.4);
+}
+
+.controls {
+  position: fixed;
+  left: 14px;
+  bottom: max(16px, env(safe-area-inset-bottom));
+  z-index: 3;
+  color: rgba(255, 255, 255, 0.82);
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-shadow: 0 1px 2px #000;
+}
+
+.joystick-base {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.2);
+  background: rgba(15, 19, 54, 0.6);
+  position: relative;
+  backdrop-filter: blur(4px);
+}
+
+.joystick-knob {
+  position: absolute;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 25%, #ffffff, var(--accent));
+  left: 35px;
+  top: 35px;
+  box-shadow: 0 4px 12px rgba(0, 255, 240, 0.4);
+}
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: rgba(3, 4, 15, 0.72);
+  z-index: 20;
+}
+
+.hidden {
+  display: none;
+}
+
+.panel {
+  width: min(88vw, 360px);
+  border-radius: 24px;
+  padding: 22px;
+  text-align: center;
+  background: linear-gradient(160deg, #1a1f55 0%, #10122e 100%);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.4);
+}
+
+.panel h1 {
+  margin-top: 0;
+  margin-bottom: 10px;
+}
+
+.panel button {
+  border: 0;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #16d4ff, #47ff98);
+  color: #001015;
+  font-weight: 800;
+  padding: 12px 22px;
+  font-size: 1rem;
+}
